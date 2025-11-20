@@ -1,0 +1,35 @@
+---
+
+apiVersion: v1
+kind: List
+name: resources
+items:
+  - <<: *pod
+    metadata:
+      <<: *pod_metadata
+      name: container-from-not_allowed-registry
+    spec:
+      <<: *pod_spec
+      containers:
+      - name: container-0
+        image: harbor.nonexample.com/alpine
+
+  - <<: *pod
+    metadata:
+      <<: *pod_metadata
+      name: initcontainer-from-not_allowed-registry
+    spec:
+      <<: *pod_spec
+      initContainers:
+      - name: init-container
+        image: busybox:1.28
+
+  - <<: *pod
+    metadata:
+      <<: *pod_metadata
+      name: ephemeralcontainer-from-not_allowed-registry
+    spec:
+      <<: *pod_spec
+      ephemeralContainers:
+      - name: ephemeral-container
+        image: busybox:1.28

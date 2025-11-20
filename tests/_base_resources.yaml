@@ -1,0 +1,25 @@
+---
+# Base resources file
+# this file is not Kubernetes-valid Yaml
+# It contains a list of items (which should be valid
+# Kubernetes resources), with anchors that can be patched
+# later to create tests that fail.
+# Resources in this file should be valid Kubernetes resources
+# (once rendered), both for Kubernetes, and for the policies
+apiVersion: v1
+kind: List
+name: base-resources
+items:
+  - &pod
+    apiVersion: v1
+    kind: Pod
+    metadata: &pod_metadata
+      name: good-pod
+    spec: &pod_spec
+      containers: &pod_container
+      - image: harbor.example.com/alpine
+        name: test-container
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"

@@ -1,0 +1,25 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-restrict-container-image-repository
+policies:
+  - restrict-container-image-repository.yaml
+resources:
+  - restrict-container-image-repository-resources.yaml
+results:
+  - kind: Pod
+    policy: restrict-image-registries
+    rule: validate-registries
+    resources:
+      - good-pod
+    result: pass
+
+  - kind: Pod
+    policy: restrict-image-registries
+    rule: validate-registries
+    resources:
+      - container-from-not_allowed-registry
+      - initcontainer-from-not_allowed-registry
+      - ephemeralcontainer-from-not_allowed-registry
+    result: fail

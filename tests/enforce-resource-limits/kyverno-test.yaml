@@ -1,0 +1,24 @@
+---
+
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-enforce-resource-limits
+policies:
+  - enforce-resource-limits.yaml
+resources:
+  - enforce-resource-limits-resources.yaml
+results:
+  - kind: Pod
+    policy: enforce-resource-limits
+    rule: require-resources
+    resources:
+      - good-pod
+    result: pass
+
+  - kind: Pod
+    policy: enforce-resource-limits
+    rule: require-resources
+    resources:
+      - container-without-resource-limits
+    result: fail
