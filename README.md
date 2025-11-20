@@ -129,7 +129,7 @@ In dit bestand wordt eerst gespecificeerd welke bestanden voor policies en resou
     │ 3  │ restrict-image-registries │ validate-registries │ v1/Pod/default/initcontainer-from-not_allowed-registry      │ Pass   │ Ok     │ validation error: Images must come from approved registries, harbor.example.com is allowed as source. rule validate-registries failed at path /spec/initContainers/0/image/      │
     │ 4  │ restrict-image-registries │ validate-registries │ v1/Pod/default/ephemeralcontainer-from-not_allowed-registry │ Pass   │ Ok     │ validation error: Images must come from approved registries, harbor.example.com is allowed as source. rule validate-registries failed at path /spec/ephemeralContainers/0/image/ │
     │────│───────────────────────────│─────────────────────│─────────────────────────────────────────────────────────────│────────│────────│──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
-    ```
+```
 
  de test tool vindt dat alle tests geslaagd zijn, wat wil zeggen dat de tests waarvan we verwachten dat ze falen ook daadwerkelijk gefaald zijn.
 
